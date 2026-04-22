@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeStart | Learn Programming Step by Step</title>
+    <meta name="description" content="CodeStart is the easiest way for beginners to learn programming. Simple steps, clear examples, and an AI tutor to help you along the way.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <nav>
+                <div class="logo" id="home-btn">
+                    <span class="icon">🚀</span>
+                    <h1>CodeStart</h1>
+                </div>
+                <div class="nav-links">
+                    <button class="nav-btn active" data-category="home">Home</button>
+                    <button class="nav-btn" data-category="html">HTML</button>
+                    <button class="nav-btn" data-category="css">CSS</button>
+                    <button class="nav-btn" data-category="js">JavaScript</button>
+                    <button class="nav-btn" data-category="python">Python</button>
+                    <button class="nav-btn" data-category="godot">Godot 4</button>
+                    <button class="nav-btn" data-category="sql">SQL</button>
+                    <button class="nav-btn pro-nav-btn" onclick="scrollToPricing()">Go Pro ✨</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Home Section -->
+            <section id="home-section" class="content-section active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h2>Learn programming <span class="gradient-text">step by step</span></h2>
+                        <p>The simplest path to becoming a developer. Start with zero knowledge and build your first website today.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="switchCategory('html')">Start Learning</button>
+                            <button class="btn btn-secondary" onclick="toggleChat()">Ask a Question</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="code-card">
+                            <div class="card-header">
+                                <div class="dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="file-name">hello.html</span>
+                            </div>
+                            <div class="card-body">
+                                <pre><code><span class="tag">&lt;h1&gt;</span>Hello World<span class="tag">&lt;/h1&gt;</span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categories-grid">
+                    <div class="category-card" onclick="switchCategory('html')">
+                        <div class="cat-icon html">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h3>HTML</h3>
+                        <p>Build the structure of your website.</p>
+                        <span class="learn-more">Start HTML &rarr;</span>
+                    </div>
+                    <div class="category-card" onclick="switchCategory('css')">
+                        <div class="cat-icon css">
+                            <i class="fab fa-css3-alt"></i>
+                        </div>
+                        <h3>CSS</h3>
+                        <p>Make your website look beautiful.</p>
+                        <span class="learn-more">Start CSS &rarr;</span>
+                    </div>
+                    <div class="category-card" onclick="switchCategory('js')">
+                        <div class="cat-icon js">
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <h3>JavaScript</h3>
+                        <p>Add magic and logic to your pages.</p>
+                        <span class="learn-more">Start JS &rarr;</span>
+                    </div>
+                    <div class="category-card" onclick="switchCategory('python')">
+                        <div class="cat-icon python">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3>Python</h3>
+                        <p>Simple and powerful automation.</p>
+                        <span class="learn-more">Start Python &rarr;</span>
+                    </div>
+                    <div class="category-card" onclick="switchCategory('godot')">
+                        <div class="cat-icon godot">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>Godot 4</h3>
+                        <p>Create amazing 2D and 3D games.</p>
+                        <span class="learn-more">Start Gaming &rarr;</span>
+                    </div>
+                    <div class="category-card" onclick="switchCategory('sql')">
+                        <div class="cat-icon sql">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>SQL</h3>
+                        <p>Manage and organize large amounts of data.</p>
+                        <span class="learn-more">Start SQL &rarr;</span>
+                    </div>
+                </div>
+
+                <!-- Pricing Section -->
+                <section id="pricing-section" class="pricing">
+                    <div class="section-header">
+                        <h2>Choose your <span class="gradient-text">Learning Path</span></h2>
+                        <p>Unlock your full potential with our premium courses and expert support.</p>
+                    </div>
+                    <div class="pricing-grid">
+                        <div class="pricing-card">
+                            <div class="plan-header">
+                                <h3>Free</h3>
+                                <p class="price">$0<span>/forever</span></p>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> Basic HTML/CSS Lessons</li>
+                                <li><i class="fas fa-check"></i> Simple JS Concepts</li>
+                                <li><i class="fas fa-check"></i> Community Support</li>
+                            </ul>
+                            <button class="btn btn-secondary full-width" onclick="switchCategory('html')">Current Plan</button>
+                        </div>
+                        <div class="pricing-card premium">
+                            <div class="best-value">Best Value</div>
+                            <div class="plan-header">
+                                <h3>Pro</h3>
+                                <p class="price">$19<span>/month</span></p>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> All Godot 4 Masterclasses</li>
+                                <li><i class="fas fa-check"></i> Python Automation Course</li>
+                                <li><i class="fas fa-check"></i> Direct AI Chat Priority</li>
+                                <li><i class="fas fa-check"></i> Certificate of Completion</li>
+                            </ul>
+                            <button class="btn btn-primary full-width" onclick="openPaymentModal()">Upgrade Now</button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Lesson Section -->
+            <section id="lesson-section" class="content-section">
+                <div class="lesson-header">
+                    <button class="back-btn" onclick="switchCategory('home')"><i class="fas fa-arrow-left"></i> Back</button>
+                    <h2 id="lesson-title">HTML Basics</h2>
+                </div>
+                <div class="lesson-container">
+                    <div class="lesson-sidebar" id="lesson-list">
+                        <!-- Lessons will be injected here -->
+                    </div>
+                    <div class="lesson-content" id="active-lesson">
+                        <!-- Active lesson content will be injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- AI Assistant -->
+        <div class="ai-assistant-container" id="chat-container">
+            <div class="chat-toggle" onclick="toggleChat()">
+                <i class="fas fa-robot"></i>
+                <span class="notification">1</span>
+            </div>
+            <div class="chat-window">
+                <div class="chat-header">
+                    <div class="ai-info">
+                        <div class="ai-avatar">🤖</div>
+                        <div>
+                            <h4>CodeBot</h4>
+                            <span class="status">Online</span>
+                        </div>
+                    </div>
+                    <button class="close-chat" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message ai">
+                        <p>Hi there! I'm CodeBot. I'm here to help you learn programming. Ask me anything about HTML, CSS, or JS!</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Ask a question..." onkeypress="handleChatInput(event)">
+                    <button id="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 CodeStart. Built with 💖 for beginners.</p>
+        </footer>
+
+        <!-- Payment Modal (Simulated) -->
+        <div id="payment-modal" class="modal">
+            <div class="modal-content">
+                <button class="close-modal" onclick="closePaymentModal()">&times;</button>
+                <h2>Complete your <span class="gradient-text">Pro Upgrade</span></h2>
+                <div class="payment-form">
+                    <div class="input-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="XXXX XXXX XXXX XXXX">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Expiry</label>
+                            <input type="text" placeholder="MM/YY">
+                        </div>
+                        <div class="input-group">
+                            <label>CVC</label>
+                            <input type="text" placeholder="123">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary full-width" onclick="simulatePayment()">Pay $19.00</button>
+                    <p class="secure-text"><i class="fas fa-lock"></i> Secure encrypted payment</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
